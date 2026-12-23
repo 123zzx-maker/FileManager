@@ -1,3 +1,4 @@
+from view.duplicate_view import DuplicateFrame, MODES
 from view.views import *   # 菜单栏对应的各个子页面
 
 
@@ -85,6 +86,15 @@ class MainPage(object):
         # 在File中加入New、Open、Save等小菜单，即我们平时看到的下拉菜单，每一个小菜单对应命令操作。
         for item in self.fuc_dict:
             optionmenu.add_command(label=item, variable=self.page, command=self.fuc_dict[item])
+
+        smart = tk.Menu(menubar, tearoff=0)
+        menubar.add_cascade(label='智能查重', menu=smart)
+        self.smart_pages = {}
+        for mode in MODES:
+            page = DuplicateFrame(self.root, mode)
+            self.smart_pages[mode] = page
+            self.pages.append(page)
+            smart.add_command(label=mode, command=lambda target=page: self.display(target))
 
         # 第7步，创建一个Edit菜单项（默认不下拉，下拉内容包括Cut，Copy，Paste功能项）
         settingmenu = tk.Menu(menubar, tearoff=0)
