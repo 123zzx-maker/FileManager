@@ -14,7 +14,7 @@ WORKER = ThreadPoolExecutor(max_workers=1)
 HINTS = [
     '全部文件  ·  大小预筛选 + SHA-256  ·  处理前逐字节复核',
     'TXT / MD / LOG / DOCX / PDF  ·  中文分词 + TF-IDF  ·  高亮前 3000 字中的相同片段',
-    'JPG / PNG / BMP / WEBP  ·  pHash  ·  优先将像素较多的一张列为 A，建议人工复核'
+    'JPG / PNG / BMP / WEBP  ·  pHash + 颜色  ·  优先将像素较多的一张列为 A，建议人工复核'
 ]
 
 

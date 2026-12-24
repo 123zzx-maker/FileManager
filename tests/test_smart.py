@@ -93,3 +93,24 @@ class SmartTests(unittest.TestCase):
         scan = Scan(list(MODES)[0], self.root, 1, self.db)
         scan.stop.set()
         self.assertRaises(InterruptedError, scan.run)
+
+    def test_distinct_solid_colors(self):
+        for color in ('red', 'blue', 'black', 'white'):
+            Image.new('RGB', (60, 60), color).save(self.root/(color+'.png'))
+        self.assertFalse(self.scan(2, .9).rows)
+
+    def test_near_color_and_exact(self):
+        for name, color in [('a', 'red'), ('b', 'red'), ('c', '#fe0000')]:
+            Image.new('RGB', (60, 60), color).save(self.root/(name+'.png'))
+        self.assertEqual(len(self.scan(2, .9).rows), 3)
+        self.assertEqual(len(self.scan(2, 1).rows), 1)
+
+    def test_transparency(self):
+        for alpha in (0, 255):
+            Image.new('RGBA', (32, 32), (255, 255, 255, alpha)).save(self.root/f'{alpha}.png')
+        self.assertFalse(self.scan(2, .9).rows)
+
+    def test_resized_solid(self):
+        for width in (64, 128):
+            Image.new('RGB', (width, width), 'blue').save(self.root/f'{width}.png')
+        self.assertEqual(self.scan(2, .9).rows[0][2], .9999)
